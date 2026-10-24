@@ -1,0 +1,24 @@
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# Dataset folders and archives
+data/
+fruit_split_all8/
+Original Image/
+Augmented Image/
+*.zip
+*.rar
+*.7z
+
+# Generated checks and model outputs
+pipeline_check_*/
+training_run_*/
+test_run_*/
+*.keras
+*.h5
+*.hdf5
