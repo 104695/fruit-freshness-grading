@@ -2,7 +2,7 @@
 
 The code package does not include the 3,200 image files.
 
-Darry should upload her existing **fruit_split_all8** folder as a ZIP to the team's shared drive and share its download link with the group. Add that link below before uploading this document to GitHub.
+Darry should upload his existing **fruit_split_all8** folder as a ZIP to the team's shared drive and share its download link with the group. Add that link below before uploading this document to GitHub.
 
 **Team split download link: [ADD SHARED DOWNLOAD LINK HERE]**
 
