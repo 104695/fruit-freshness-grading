@@ -14,7 +14,7 @@ We use **3,200 original images**, covering eight fruits: apple, banana, grape, g
 | Validation | 15% | 30 | 480 |
 | Test | 15% | 30 | 480 |
 
-Use Amanda's existing `fruit_split_all8` folder so everyone uses the same image assignments. Downloading the original dataset alone does not reproduce these assignments. This repository does not create or change the split.
+Use existing `fruit_split_all8` folder so everyone uses the same image assignments. Downloading the original dataset alone does not reproduce these assignments. This repository does not create or change the split.
 
 The author's augmented image dataset is **not used**. The pipeline applies random augmentation during training instead.
 
