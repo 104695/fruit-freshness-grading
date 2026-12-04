@@ -88,3 +88,27 @@ preprocessing = make_preprocessing()
 - RGB conversion and resizing happen in the data loader. The app must also provide RGB, 224 x 224 inputs with [0, 255] values when using a saved model that includes this preprocessing layer.
 
 Keep the test split for final evaluation rather than choosing training settings.
+
+## Model training
+
+`train_model.py` trains MobileNetV2 (ImageNet weights) with a 16-class softmax head, using `load_raw_datasets()` and `make_preprocessing()` from `data_pipeline.py`.
+
+- Stage 1: backbone frozen, head trained (Adam, lr 0.001, up to 20 epochs).
+- Stage 2: last 30 backbone layers fine-tuned, BatchNorm frozen (Adam, lr 0.00001, up to 15 epochs).
+- EarlyStopping (val_loss, patience 4) and ReduceLROnPlateau. The test split is not used during training.
+
+Run locally:
+
+```powershell
+python train_model.py
+```
+
+Run on Google Colab (dataset extracted to `/content/dataset`):
+
+```python
+!python train_model.py --split-root "/content/dataset/fruit_split_all"
+```
+
+Outputs go to `training_run_<date>/`: the saved model, class names, training history, accuracy/loss curves, model summary and `training_results.json`. Training results from our run are in `results/`.
+
+The trained model (`fruit_mobilenetv2.keras`) is shared through the team Google Drive, not GitHub. It expects RGB 224 x 224 images with pixel values 0–255, because preprocessing is inside the model. Do not apply `make_preprocessing()` again before `model.predict()`.
