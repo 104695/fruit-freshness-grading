@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04 20:10",
+  "environment": {
+    "python": "3.13.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpu": [
+      "/physical_device:GPU:0"
+    ]
+  },
+  "data": {
+    "split_root": "/content/dataset/fruit_split_all",
+    "num_classes": 16,
+    "image_size": [
+      224,
+      224
+    ],
+    "batch_size": 32,
+    "train_images": 2240,
+    "validation_images": 480,
+    "test_images_reserved": 480,
+    "test_set_used": false,
+    "loader": "data_pipeline.load_raw_datasets + make_preprocessing"
+  },
+  "model": {
+    "backbone": "MobileNetV2",
+    "weights": "imagenet",
+    "head": "GlobalAveragePooling2D -> Dropout(0.2) -> Dense(16, softmax)",
+    "input_expected": "RGB, 224x224, values 0-255 (scaling is inside the model)"
+  },
+  "stage1": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "epochs_run": 20,
+    "trainable_params": 20496,
+    "frozen_params": 2257984,
+    "val_loss": 0.10337141156196594,
+    "val_accuracy": 0.9624999761581421
+  },
+  "stage2": {
+    "optimizer": "Adam",
+    "learning_rate": 1e-05,
+    "unfrozen_backbone_layers": 30,
+    "batchnorm": "kept frozen",
+    "max_epochs": 15,
+    "epochs_run": 5,
+    "trainable_params": 1531216,
+    "frozen_params": 747264
+  },
+  "loss": "sparse_categorical_crossentropy (integer labels)",
+  "callbacks": "EarlyStopping(val_loss, patience=4, restore_best_weights) + ReduceLROnPlateau(val_loss, factor=0.5, patience=2)",
+  "final_validation": {
+    "loss": 0.07763301581144333,
+    "accuracy_16class": 0.9708333611488342,
+    "fresh_vs_rotten_accuracy": 0.9895833333333334,
+    "rotten_recall": 0.9916666666666667
+  },
+  "training_time_minutes": 31.1,
+  "saved_model_reload_check": "passed"
+}
