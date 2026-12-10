@@ -16,8 +16,8 @@ import tensorflow as tf
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_SPLIT = HERE / 'data' / 'fruit_split_all8'
-DEFAULT_ORIGINAL = HERE / 'data' / 'original'
+DEFAULT_SPLIT = HERE / 'data' / 'fruit_split_cleaned'
+DEFAULT_ORIGINAL = HERE / 'data' / 'Original Image' / 'Original Image'
 FRUITS = ['Apple', 'Banana', 'Grape', 'Guava', 'Jujube', 'Orange', 'Pomegranate', 'Strawberry']
 CLASS_NAMES = sorted(condition + fruit for condition in ['Fresh', 'Rotten'] for fruit in FRUITS)
 IMAGE_SIZE = (224, 224)
@@ -71,14 +71,25 @@ def check_layout(split_root, original_root=None):
                 originals[(class_name, path.relative_to(folder).as_posix())] = path
         missing = set(originals) - set(indexed)
         extra = set(indexed) - set(originals)
-        if missing or extra:
+
+        # Report images excluded during dataset cleaning
+        if missing:
+            print(f'Original images excluded from splits: {len(missing)}')
+
+        # Reject images that do not exist in the original dataset
+        if extra:
             raise ValueError(
-                'Original files and existing splits differ. If you removed, renamed or moved '
-                'images during inspection, update the split before continuing. '
-                f'Missing from split: {len(missing)}; no longer in original folders: {len(extra)}.')
-        for key, original in originals.items():
-            if original.stat().st_size != indexed[key].stat().st_size:
-                raise ValueError(f'An original and its split copy differ in file size: {key}. Update this split copy.')
+                f'Split images not found in original dataset: {len(extra)}'
+            )
+
+        # Verify retained images against their original copies
+        for key, path in indexed.items():
+            original = originals[key]
+
+            if original.stat().st_size != path.stat().st_size:
+                raise ValueError(
+                    f'An original and its split copy differ in file size: {key}.'
+                )
     return counts, per_class
 
 

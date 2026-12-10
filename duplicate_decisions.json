@@ -1,0 +1,378 @@
+[
+    {
+        "image1": "FreshOrange/FreshOrange (166).jpg",
+        "image2": "FreshOrange/FreshOrange (61).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.992833350444609,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshBanana/FreshBanana (21).jpg",
+        "image2": "FreshBanana/FreshBanana (26).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9893256592038145,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenPomegranate/RottenPomegranate (125).jpg",
+        "image2": "RottenPomegranate/RottenPomegranate (126).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9806068315182436,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenPomegranate/RottenPomegranate (190).jpg",
+        "image2": "RottenPomegranate/RottenPomegranate (191).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9770740790953608,
+        "decision": "group"
+    },
+    {
+        "image1": "FreshOrange/FreshOrange (67).jpg",
+        "image2": "FreshOrange/FreshOrange (80).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9717431586333241,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (199).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (46).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9650127363227454,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshJujube/FreshJujube (91).jpg",
+        "image2": "FreshJujube/FreshJujube (92).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9648512158096568,
+        "decision": "group"
+    },
+    {
+        "image1": "FreshPomegranate/FreshPomegranate (38).jpg",
+        "image2": "FreshPomegranate/FreshPomegranate (39).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9641873286063881,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenPomegranate/RottenPomegranate (192).jpg",
+        "image2": "RottenPomegranate/RottenPomegranate (193).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9638933409865501,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (51).jpg",
+        "image2": "RottenJujube/RottenJujube (54).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9623000891854978,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenGrape/RottenGrape (60).jpg",
+        "image2": "RottenGrape/RottenGrape (61).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9606861915630426,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshGuava/FreshGuava (83).jpg",
+        "image2": "FreshGuava/FreshGuava (88).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9570041191767829,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenPomegranate/RottenPomegranate (34).jpg",
+        "image2": "RottenPomegranate/RottenPomegranate (35).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9563582676408098,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenPomegranate/RottenPomegranate (120).jpg",
+        "image2": "RottenPomegranate/RottenPomegranate (121).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9562581805141095,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (73).jpg",
+        "image2": "RottenJujube/RottenJujube (75).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9559037048426672,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshJujube/FreshJujube (166).jpg",
+        "image2": "FreshJujube/FreshJujube (176).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9558753164127327,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (127).jpg",
+        "image2": "RottenJujube/RottenJujube (128).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9548095443328285,
+        "decision": "group"
+    },
+    {
+        "image1": "FreshGrape/FreshGrape (8).jpg",
+        "image2": "FreshGrape/FreshGrape (9).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9404421074373905,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (53).jpg",
+        "image2": "RottenJujube/RottenJujube (54).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.934525573751568,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (127).jpg",
+        "image2": "RottenJujube/RottenJujube (131).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9334355649579779,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (128).jpg",
+        "image2": "RottenJujube/RottenJujube (132).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.931740375093555,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenOrange/RottenOrange (105).jpg",
+        "image2": "RottenOrange/RottenOrange (146).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9301140659204736,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (124).jpg",
+        "image2": "RottenJujube/RottenJujube (127).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.929929610553886,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (42).jpg",
+        "image2": "RottenJujube/RottenJujube (43).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9291714112198042,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (127).jpg",
+        "image2": "RottenJujube/RottenJujube (129).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9290339036400792,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (133).jpg",
+        "image2": "RottenJujube/RottenJujube (134).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.924676931375935,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (129).jpg",
+        "image2": "RottenJujube/RottenJujube (131).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9227641408093759,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (127).jpg",
+        "image2": "RottenJujube/RottenJujube (132).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9194979279200796,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshGrape/FreshGrape (11).jpg",
+        "image2": "FreshGrape/FreshGrape (8).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9179776993389204,
+        "decision": "group"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (193).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (41).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9176988368301046,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (197).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (44).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9103877749667348,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (72).jpg",
+        "image2": "RottenJujube/RottenJujube (73).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9068016393107288,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (6).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (68).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9052449205609193,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshPomegranate/FreshPomegranate (103).jpg",
+        "image2": "FreshPomegranate/FreshPomegranate (113).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9050915625211173,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (124).jpg",
+        "image2": "RottenJujube/RottenJujube (129).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.9029210946154784,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshPomegranate/FreshPomegranate (170).jpg",
+        "image2": "FreshPomegranate/FreshPomegranate (171).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.9012569915536164,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenBanana/RottenBanana (134).jpg",
+        "image2": "RottenBanana/RottenBanana (75).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.8995133534344182,
+        "decision": "group"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (140).jpg",
+        "image2": "RottenJujube/RottenJujube (148).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8972384898607135,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (43).jpg",
+        "image2": "RottenJujube/RottenJujube (75).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8954989735557124,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (1).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (48).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8894508223060963,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "RottenGrape/RottenGrape (6).jpg",
+        "image2": "RottenGrape/RottenGrape (7).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8869586783273318,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenJujube/RottenJujube (62).jpg",
+        "image2": "RottenJujube/RottenJujube (97).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8849357661686744,
+        "decision": "keep"
+    },
+    {
+        "image1": "RottenBanana/RottenBanana (34).jpg",
+        "image2": "RottenBanana/RottenBanana (35).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8802447870766452,
+        "decision": "group"
+    },
+    {
+        "image1": "FreshStrawberry/FreshStrawberry (200).jpg",
+        "image2": "FreshStrawberry/FreshStrawberry (47).jpg",
+        "hamming_distance": 2,
+        "phash_similarity": 96.875,
+        "pixel_correlation": 0.8795467717192378,
+        "decision": "duplicate"
+    },
+    {
+        "image1": "FreshPomegranate/FreshPomegranate (60).jpg",
+        "image2": "FreshPomegranate/FreshPomegranate (74).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8708273751476734,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshBanana/FreshBanana (53).jpg",
+        "image2": "FreshBanana/FreshBanana (58).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8588382476387836,
+        "decision": "keep"
+    },
+    {
+        "image1": "FreshBanana/FreshBanana (75).jpg",
+        "image2": "FreshBanana/FreshBanana (78).jpg",
+        "hamming_distance": 4,
+        "phash_similarity": 93.75,
+        "pixel_correlation": 0.8227673524194031,
+        "decision": "group"
+    }
+]

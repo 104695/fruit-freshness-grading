@@ -1,0 +1,22 @@
+                   precision    recall  f1-score   support
+
+       FreshApple      1.000     1.000     1.000        30
+      FreshBanana      1.000     1.000     1.000        30
+       FreshGrape      1.000     0.933     0.966        30
+       FreshGuava      0.968     1.000     0.984        30
+      FreshJujube      1.000     1.000     1.000        30
+      FreshOrange      1.000     1.000     1.000        30
+ FreshPomegranate      0.967     0.967     0.967        30
+  FreshStrawberry      1.000     1.000     1.000        30
+      RottenApple      1.000     0.967     0.983        30
+     RottenBanana      1.000     1.000     1.000        30
+      RottenGrape      0.968     1.000     0.984        30
+      RottenGuava      1.000     0.933     0.966        30
+     RottenJujube      0.968     1.000     0.984        30
+     RottenOrange      1.000     1.000     1.000        30
+RottenPomegranate      0.906     0.967     0.935        30
+ RottenStrawberry      1.000     1.000     1.000        30
+
+         accuracy                          0.985       480
+        macro avg      0.986     0.985     0.985       480
+     weighted avg      0.986     0.985     0.985       480

@@ -1,0 +1,27 @@
+{
+  "test_images": 480,
+  "test_accuracy_16class": 0.9854166666666667,
+  "fresh_vs_rotten_accuracy": 0.9895833333333334,
+  "rotten_recall": 0.9916666666666667,
+  "rotten_precision": 0.9875518672199171,
+  "fresh_recall": 0.9875,
+  "fresh_rotten_confusion": [
+    [
+      237,
+      3
+    ],
+    [
+      2,
+      238
+    ]
+  ],
+  "misclassified": [
+    "test\\FreshGrape\\FreshGrape (31).jpg | actual FreshGrape -> predicted RottenJujube (49.9%)",
+    "test\\FreshGrape\\FreshGrape (65).jpg | actual FreshGrape -> predicted RottenGrape (75.5%)",
+    "test\\FreshPomegranate\\FreshPomegranate (135).jpg | actual FreshPomegranate -> predicted RottenPomegranate (97.8%)",
+    "test\\RottenApple\\RottenApple (174).jpg | actual RottenApple -> predicted RottenPomegranate (69.5%)",
+    "test\\RottenGuava\\RottenGuava (112).jpg | actual RottenGuava -> predicted RottenPomegranate (75.3%)",
+    "test\\RottenGuava\\RottenGuava (67).jpg | actual RottenGuava -> predicted FreshGuava (72.6%)",
+    "test\\RottenPomegranate\\RottenPomegranate (146).jpg | actual RottenPomegranate -> predicted FreshPomegranate (62.8%)"
+  ]
+}

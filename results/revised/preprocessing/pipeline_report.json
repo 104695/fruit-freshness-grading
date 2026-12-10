@@ -1,0 +1,100 @@
+{
+  "tensorflow_version": "2.21.0",
+  "split_root": "C:\\Users\\User\\Documents\\Unimas\\KMK3483_CV\\project\\fruit-freshness-grading\\data\\fruit_split_cleaned",
+  "classes": 16,
+  "total_images": 3179,
+  "splits": {
+    "train": {
+      "images": 2223,
+      "pixel_min": -1.0,
+      "pixel_max": 1.000000238418579,
+      "dtype": "float32",
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "random_augmentation": true,
+      "per_class": {
+        "FreshApple": 140,
+        "FreshBanana": 139,
+        "FreshGrape": 140,
+        "FreshGuava": 140,
+        "FreshJujube": 140,
+        "FreshOrange": 133,
+        "FreshPomegranate": 140,
+        "FreshStrawberry": 135,
+        "RottenApple": 140,
+        "RottenBanana": 140,
+        "RottenGrape": 139,
+        "RottenGuava": 140,
+        "RottenJujube": 140,
+        "RottenOrange": 140,
+        "RottenPomegranate": 137,
+        "RottenStrawberry": 140
+      }
+    },
+    "validation": {
+      "images": 474,
+      "pixel_min": -1.0,
+      "pixel_max": 1.0,
+      "dtype": "float32",
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "random_augmentation": false,
+      "per_class": {
+        "FreshApple": 30,
+        "FreshBanana": 29,
+        "FreshGrape": 30,
+        "FreshGuava": 30,
+        "FreshJujube": 30,
+        "FreshOrange": 28,
+        "FreshPomegranate": 30,
+        "FreshStrawberry": 29,
+        "RottenApple": 30,
+        "RottenBanana": 30,
+        "RottenGrape": 29,
+        "RottenGuava": 30,
+        "RottenJujube": 30,
+        "RottenOrange": 30,
+        "RottenPomegranate": 29,
+        "RottenStrawberry": 30
+      }
+    },
+    "test": {
+      "images": 482,
+      "pixel_min": -1.0,
+      "pixel_max": 1.0,
+      "dtype": "float32",
+      "image_shape": [
+        224,
+        224,
+        3
+      ],
+      "random_augmentation": false,
+      "per_class": {
+        "FreshApple": 30,
+        "FreshBanana": 31,
+        "FreshGrape": 30,
+        "FreshGuava": 30,
+        "FreshJujube": 30,
+        "FreshOrange": 30,
+        "FreshPomegranate": 30,
+        "FreshStrawberry": 30,
+        "RottenApple": 30,
+        "RottenBanana": 30,
+        "RottenGrape": 31,
+        "RottenGuava": 30,
+        "RottenJujube": 30,
+        "RottenOrange": 30,
+        "RottenPomegranate": 30,
+        "RottenStrawberry": 30
+      }
+    }
+  },
+  "status": "all_batches_preprocessed_successfully",
+  "note": "Preprocessing check only. No model has been trained; source image files were retained."
+}

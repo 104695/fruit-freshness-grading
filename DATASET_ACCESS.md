@@ -1,19 +1,96 @@
-# Dataset access for teammates
+# Dataset Access for Teammates
 
-The code package does not include the 3,200 image files.
+The image dataset is not included in this repository.
 
-Darry should upload his existing **fruit_split_all8** folder as a ZIP to the team's shared drive and share its download link with the group. Add that link below before uploading this document to GitHub.
+## 1. Original dataset
 
-**Team split download link: 
-https://drive.google.com/file/d/1uw3VtZdubiwJ7FGxGV22hfWFoq_8zFO5/view?usp=sharing
+Source: [Fresh and Rotten Fruits Dataset, Mendeley Data](https://data.mendeley.com/datasets/bdd69gyhv8/1).
 
-Use this shared split for consistent training, validation and test assignments. Do not randomly split the images again on each teammate's computer.
+The original dataset contains 3,200 images across 16 classes.
 
-For the full preprocessing check, also download the original images from [Mendeley Data](https://data.mendeley.com/datasets/bdd69gyhv8/1). The original root must directly contain all 16 class folders.
+**Checked original images download link:**
 
-The pre-split images and original images must have matching filenames and contents. If the team's originals were corrected during inspection, use Darry's checked originals as well, instead of an uncorrected download.
-
-**Checked original images link, if needed: 
 https://drive.google.com/file/d/1riubHpk1jaLz_Z1o5-gGtW9Yk8MHkVRY/view?usp=sharing
 
-Please keep the source citation above. This package does not add a licence for redistribution of the source images; use the dataset's stated terms.
+Extract the original images to:
+
+```text
+data/Original Image/Original Image/
+```
+
+The innermost folder must directly contain `FreshApple` and the remaining 15 class folders.
+
+## 2. Original dataset split
+
+**Original team split download link:**
+
+https://drive.google.com/file/d/1uw3VtZdubiwJ7FGxGV22hfWFoq_8zFO5/view?usp=sharing
+
+Extract the original split to:
+
+```text
+data/fruit_split_original/
+```
+
+The folder must directly contain `train`, `validation` and `test`.
+
+This split contains 3,200 images and is retained for historical comparison. It should not be used for training or evaluating the revised model.
+
+## 3. Revised dataset split
+
+The revised dataset was generated after exact duplicate detection, near-duplicate review and group-aware splitting.
+
+| Split | Images |
+| --- | --- |
+| Training | 2,223 |
+| Validation | 474 |
+| Test | 482 |
+| Total | 3,179 |
+
+**Revised team split download link:**
+
+Pending upload to the team's shared storage.
+
+Once available, extract the revised dataset to:
+
+```text
+data/fruit_split_cleaned/
+```
+
+Use this split for consistent training, validation and test assignments.
+
+## 4. Reproducing the revised split
+
+Alternatively, the cleaned split can be generated locally using the checked original images and the duplicate review records included in this repository.
+
+Ensure that the following files are available:
+
+- `split_dataset.py`
+- `duplicate_candidates.json`
+- `duplicate_decisions.json`
+
+Install the required dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Then run:
+
+```powershell
+python split_dataset.py
+```
+
+The script generates `data/fruit_split_cleaned/` using the recorded duplicate decisions and a fixed random seed.
+
+The original source images are not modified.
+
+Do not independently create a new random dataset split, as this would result in inconsistent experimental assignments.
+
+## 5. Dataset usage
+
+The author's augmented image dataset is not used. Augmentation is performed dynamically during model training.
+
+The original images and retained split images must have matching filenames and contents. Use the team's checked original images if they differ from the publicly available download.
+
+Please retain the source citation above. This repository does not grant additional rights to redistribute the source images. Follow the dataset's stated licensing terms.

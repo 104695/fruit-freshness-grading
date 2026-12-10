@@ -128,8 +128,8 @@ def main():
     num_classes = len(class_names)
     print(f"\nImages: {counts}")
     print(f"Classes ({num_classes}): {class_names}")
-    out_dir = args.out or HERE / f"training_run_{datetime.now():%Y%m%d_%H%M}"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = args.out or HERE / "results" / "revised" / "training"
+    out_dir.mkdir(parents=True, exist_ok=False)
     print(f"Output folder: {out_dir.resolve()}\n")
 
     model, base = build_model(num_classes, weights)
