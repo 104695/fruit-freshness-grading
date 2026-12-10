@@ -42,7 +42,7 @@ The author's augmented image dataset is not used. Random augmentation is applied
 - `data_pipeline.py`: loads the dataset splits, builds preprocessing layers and validates image processing.
 - `train_model.py`: trains and fine-tunes MobileNetV2.
 - `Model_evaluation.py`: evaluates the trained model on the held-out test set.
-- `camera_preprocessing.py`: handles camera acquisition and preprocessing. Model inference integration is pending.
+- `camera_integration.py`: handles camera acquisition and preprocessing. Model inference integration is pending.
 - `class_names.json`: class names in label-index order.
 - `requirements.txt`: Python dependencies.
 - `DATASET_ACCESS.md`: explains dataset access and preparation.
