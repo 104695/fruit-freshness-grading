@@ -1,7 +1,6 @@
 # Fruit Freshness Classification Using MobileNetV2
 
-This repository contains the dataset preparation, preprocessing, model training and evaluation implementation for our fruit freshness classification project using MobileNetV2.
-
+This repository contains the dataset preparation, preprocessing, model training, evaluation and camera-based inference implementation for our fruit freshness classification project using MobileNetV2. The application supports both manual image capture and real-time frame-based classification.
 ## Dataset
 
 Source: [Fresh and Rotten Fruits Dataset, Mendeley Data](https://data.mendeley.com/datasets/bdd69gyhv8/1).
@@ -42,12 +41,10 @@ The author's augmented image dataset is not used. Random augmentation is applied
 - `data_pipeline.py`: loads the dataset splits, builds preprocessing layers and validates image processing.
 - `train_model.py`: trains and fine-tunes MobileNetV2.
 - `Model_evaluation.py`: evaluates the trained model on the held-out test set.
-- `camera_integration.py`: handles camera acquisition and preprocessing. Model inference integration is pending.
-- `class_names.json`: class names in label-index order.
+- `camera_integration.py`: implements camera acquisition, region of interest (ROI) extraction, preprocessing, manual and real-time classification, prediction display and result saving.- `class_names.json`: class names in label-index order.
 - `requirements.txt`: Python dependencies.
 - `DATASET_ACCESS.md`: explains dataset access and preparation.
-- `.gitignore`: excludes datasets, virtual environments, caches and model files by default.
-
+- `.gitignore`: excludes datasets, virtual environments, caches, camera testing captures and model files by default.
 The image dataset is not included in this repository.
 
 ## Setup
@@ -209,9 +206,98 @@ The revised dataset splitting procedure addresses identified duplicate leakage. 
 - Original model: `models/fruit_mobilenetv2_original.keras`
 - Revised model: `results/revised/training/fruit_mobilenetv2.keras`
 
-The revised model is intended for subsequent camera integration.
+The revised model is used by the camera-based classification application.
 
 Both models expect RGB images resized to 224 × 224 with pixel values in [0, 255]. Preprocessing is embedded within the models and must not be applied again before prediction.
+
+## Camera integration
+
+The camera application uses OpenCV for image acquisition and display, and the revised MobileNetV2 model for fruit freshness classification.
+
+The application supports laptop webcams and compatible mobile phone cameras recognised by the operating system as camera devices.
+
+### Running the application
+
+Run:
+
+```powershell
+python camera_integration.py
+```
+
+Enter the camera index when prompted. Index `0` typically corresponds to the default webcam, while additional camera devices may use indices `1`, `2` or higher.
+
+For mobile phone camera input, configure the phone as a connected camera through a supported operating system feature, such as Windows Phone Link, before running the application.
+
+The revised trained model and its corresponding class mapping must be available in `results/revised/training/`. The image dataset is not required for camera inference.
+
+### Camera processing pipeline
+
+1. Acquire a camera frame using OpenCV.
+2. Extract a centred square region of interest (ROI), covering 80% of the shorter frame dimension.
+3. Convert the extracted image from BGR to RGB.
+4. Convert pixel values to float32 and resize the image to 224 × 224 using bilinear interpolation.
+5. Add a batch dimension to produce an input shape of (1, 224, 224, 3).
+6. Perform inference using the revised MobileNetV2 model.
+7. Display the predicted fruit type, freshness condition, confidence and inference latency.
+
+Pixel normalisation is performed by the preprocessing layers embedded within the trained model. No additional external normalisation is applied.
+
+### Operating modes
+
+The application provides two classification modes:
+
+- **Manual mode:** classification is performed when the user presses the capture key.
+- **Real-time mode:** camera frames are automatically classified at a configured minimum interval of 0.5 seconds between classification attempts.
+
+Manual mode is enabled by default. The actual prediction frequency in real-time mode depends on camera acquisition and model inference performance.
+
+The unified interface displays the live camera feed and the latest classification result side by side. The result panel retains the classified ROI and its corresponding prediction information until a new classification is performed.
+
+### Keyboard controls
+
+| Key | Function |
+| --- | --- |
+| C | Capture and classify the current ROI |
+| R | Toggle between manual and real-time classification |
+| S | Save the latest classification result |
+| Q | Quit the application |
+
+Position the fruit inside the green square and ensure the application window is focused before using the keyboard controls.
+
+### Prediction display
+
+The classification panel displays:
+
+- The latest classified ROI.
+- Predicted fruit type.
+- Predicted freshness condition, displayed in green for Fresh and red for Rotten.
+- Prediction confidence, expressed as a percentage.
+- Inference latency, measured in milliseconds.
+
+Inference latency measures the duration of the model prediction call, rather than the complete camera processing pipeline.
+
+### Saving classification results
+
+Press S to save the latest classified ROI and its corresponding prediction panel.
+
+The application automatically creates the following output directory:
+
+```text
+results/revised/camera_testing/
+```
+
+Each saved result consists of two JPEG files:
+
+```text
+YYYYMMDD_HHMMSS_ffffff_PredictedClass_roi.jpg
+YYYYMMDD_HHMMSS_ffffff_PredictedClass_result.jpg
+```
+
+The ROI image contains the classified region without annotations, while the result image contains the classified region and prediction information.
+
+Timestamped filenames reduce the risk of overwriting previous captures. Saving is available in both manual and real-time modes.
+
+Camera testing captures are excluded from version control by default.
 
 ## Output protection
 
@@ -225,4 +311,12 @@ Original experimental reports are retained in `results/original/`, while revised
 
 Duplicate detection uses hashing, image similarity and manual review. Although the identified duplicate and related-image relationships have been addressed, undetected near-duplicates may remain.
 
-The model has been evaluated on the held-out dataset. Performance on real-world camera input remains to be evaluated.
+The model has been quantitatively evaluated on the held-out dataset, and the camera application has undergone preliminary functional testing. Further practical evaluation is required to assess classification performance under real-world conditions.
+
+Camera-based classification may be affected by lighting conditions, camera quality, background complexity, viewing angle, fruit positioning and differences between camera input and the training dataset.
+
+The model is limited to the 16 predefined classes and does not explicitly detect unsupported fruits, non-fruit objects or empty frames. Prediction confidence represents the model's softmax output and does not guarantee prediction correctness.
+
+Real-time classification operates on individual camera frames rather than temporal video information. Inference is performed synchronously, which may temporarily reduce camera preview responsiveness.
+
+The application classifies visual freshness characteristics and is not intended to determine whether a fruit is safe for consumption.

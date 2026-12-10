@@ -3,6 +3,7 @@ import numpy as np
 import tensorflow as tf
 import json
 import time
+from datetime import datetime
 
 from pathlib import Path
 from data_pipeline import IMAGE_SIZE
@@ -13,6 +14,7 @@ TRAINING_ROOT = HERE / "results" / "revised" / "training"
 
 MODEL_PATH = TRAINING_ROOT / "fruit_mobilenetv2.keras"
 CLASS_NAMES_PATH = TRAINING_ROOT / "class_names.json"
+CAMERA_OUTPUT_ROOT = HERE / "results" / "revised" / "camera_testing"
 
 def prepare_camera_frame(frame):
     """Convert an OpenCV frame into a batch of resized RGB images."""
@@ -160,6 +162,38 @@ def draw_prediction(frame, predicted_class, confidence, inference_time):
 
     return panel
 
+def save_prediction(roi, predicted_class, confidence, inference_time):
+    """Save the classified ROI and its prediction evidence."""
+
+    # Create the output directory if it does not exist.
+    CAMERA_OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+
+    # Generate a unique filename using the current timestamp.
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    filename = f"{timestamp}_{predicted_class}"
+
+    roi_path = CAMERA_OUTPUT_ROOT / f"{filename}_roi.jpg"
+    result_path = CAMERA_OUTPUT_ROOT / f"{filename}_result.jpg"
+
+    # Generate the prediction panel.
+    result_frame = draw_prediction(
+        roi,
+        predicted_class,
+        confidence,
+        inference_time
+    )
+
+    # Save both images.
+    roi_saved = cv2.imwrite(str(roi_path), roi)
+    result_saved = cv2.imwrite(str(result_path), result_frame)
+
+    if roi_saved and result_saved:
+        print("\nClassification results saved successfully.")
+        print("Captured ROI:", roi_path)
+        print("Prediction result:", result_path)
+    else:
+        print("Failed to save one or more images.")
+
 def main():
     #load the revised trained model.
     model = tf.keras.models.load_model(
@@ -212,6 +246,7 @@ def main():
         print("Click the camera window.")
         print("Press C to capture and classify.")
         print("Press R to toggle real-time classification.")
+        print("Press S to save the latest classification result.")
         print("Press Q to quit.")
 
         while True:
@@ -287,7 +322,7 @@ def main():
 
             # Display the combined interface.
             cv2.imshow(
-                "Fruit Freshness Classification - C: Capture | R: Toggle | Q: Quit",
+                "Fruit Freshness Classification - C: Capture | R: Toggle | S: Save | Q: Quit",
                 combined_frame
             )
 
@@ -295,6 +330,17 @@ def main():
 
             if key == ord("q"):
                 break
+
+            if key == ord("s"):
+                if latest_roi is None:
+                    print("No classification result to save yet.")
+                else:
+                    save_prediction(
+                        latest_roi,
+                        latest_class,
+                        latest_confidence,
+                        latest_inference_time
+                    )
 
             if key == ord("r"):
                 realtime_mode = not realtime_mode

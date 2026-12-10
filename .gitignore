@@ -22,3 +22,5 @@ test_run_*/
 *.keras
 *.h5
 *.hdf5
+
+results/revised/camera_testing/
