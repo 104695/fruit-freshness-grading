@@ -1,31 +1,3 @@
-"""
-train_model.py - Fruit Freshness Grading (Group WG02)
-Model Implementation & Training (report Sections 5.0 and 5.1)
-
-What this script does
-1. Loads the team split with Darry's load_raw_datasets() (data_pipeline.py),
-   so loading, class order and preprocessing are exactly the team pipeline.
-2. Builds MobileNetV2 (ImageNet weights) with a new 16-class softmax head.
-3. Stage 1: trains the new head only (backbone frozen).
-4. Stage 2: fine-tunes the top layers of the backbone with a small learning rate.
-5. Saves the model, class labels, training history, curves, model summary
-   and training settings into one output folder for the report and for Rahimi.
-
-The TEST set is NOT used here. It is reserved for Rahimi's final evaluation,
-so the test result stays independent of every training decision.
-
-Input the saved model expects: RGB image, 224 x 224, pixel values 0-255.
-make_preprocessing() (augmentation + scaling to [-1, 1]) is INSIDE the model,
-so do not apply make_preprocessing() or preprocess_input again before
-model.predict(). For the camera, pass prepare_camera_frame(frame) directly.
-
-Put this file in the same folder as data_pipeline.py.
-
-Run (from the repo folder):
-    .venv\\Scripts\\python train_model.py
-    .venv\\Scripts\\python train_model.py --split-root "D:\\data\\fruit_split_all8"
-"""
-
 import argparse
 import json
 import platform
@@ -41,7 +13,7 @@ from keras import layers
 
 import matplotlib
 import matplotlib.ticker
-matplotlib.use("Agg")  # save figures to file, no window needed
+matplotlib.use("Agg")  
 import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
@@ -56,10 +28,6 @@ except ImportError as e:
 IMG_SIZE = tuple(IMAGE_SIZE)
 SEED = 42
 
-
-# ----------------------------------------------------------------------------
-# 1. Settings (change them on the command line, not in the code)
-# ----------------------------------------------------------------------------
 def parse_args():
     p = argparse.ArgumentParser(description="Train MobileNetV2 fruit freshness classifier")
     p.add_argument("--split-root", type=Path, default=DEFAULT_SPLIT,
@@ -79,18 +47,13 @@ def parse_args():
                    help="'imagenet' for the real run. 'none' only for a quick code test.")
     return p.parse_args()
 
-
-# ----------------------------------------------------------------------------
-# 2. Data (Darry's loader)
-# ----------------------------------------------------------------------------
 def load_data(split_root, batch):
     try:
         datasets, class_names, counts = load_raw_datasets(split_root, batch_size=batch)
     except ValueError as e:
         sys.exit(f"[ERROR] {e}\nCheck that train/ validation/ test/ sit directly inside "
                  f"{Path(split_root).resolve()}")
-    # data_pipeline limits tf.data to very few threads (fine for checking,
-    # slow for training). Give the input pipeline normal threading again.
+       
     opts = tf.data.Options()
     opts.threading.private_threadpool_size = 0      # 0 = TensorFlow default
     opts.threading.max_intra_op_parallelism = 0     # 0 = TensorFlow default
@@ -98,27 +61,17 @@ def load_data(split_root, batch):
     val_ds = datasets["validation"].with_options(opts).prefetch(tf.data.AUTOTUNE)
     return train_ds, val_ds, class_names, counts
 
-
-# ----------------------------------------------------------------------------
-# 3. Model
-# ----------------------------------------------------------------------------
 def build_model(num_classes, weights):
     inputs = keras.Input(shape=IMG_SIZE + (3,), name="image_rgb_0_255")
 
-    # Team preprocessing from data_pipeline.py, attached ONCE:
-    # random flip / rotation +-15 deg / zoom-in 10% during training only,
-    # scaling [0, 255] -> [-1, 1] in every mode.
     x = make_preprocessing()(inputs)
 
     base = keras.applications.MobileNetV2(
         input_shape=IMG_SIZE + (3,),
-        include_top=False,          # remove the original 1000-class ImageNet head
+        include_top=False,          
         weights=weights,
     )
-    base.trainable = False          # stage 1: freeze the whole backbone
-
-    # training=False keeps BatchNorm layers in inference mode, also during
-    # fine-tuning. This protects the pretrained statistics on a small dataset.
+    base.trainable = False         
     x = base(x, training=False)
     x = layers.GlobalAveragePooling2D(name="gap")(x)
     x = layers.Dropout(0.2, name="dropout")(x)
@@ -143,10 +96,6 @@ def callbacks(out_dir, stage, patience):
         keras.callbacks.CSVLogger(str(out_dir / f"history_{stage}.csv")),
     ]
 
-
-# ----------------------------------------------------------------------------
-# 4. Figures
-# ----------------------------------------------------------------------------
 def plot_curves(hist, ft_start, out_dir):
     epochs = range(1, len(hist["accuracy"]) + 1)
     for metric, label in [("accuracy", "Accuracy"), ("loss", "Loss")]:
@@ -167,10 +116,6 @@ def plot_curves(hist, ft_start, out_dir):
         plt.savefig(out_dir / f"curve_{metric}.png", dpi=200)
         plt.close()
 
-
-# ----------------------------------------------------------------------------
-# 5. Main
-# ----------------------------------------------------------------------------
 def main():
     args = parse_args()
     keras.utils.set_random_seed(SEED)
@@ -179,7 +124,6 @@ def main():
     print(f"TensorFlow {tf.__version__} | Keras {keras.__version__}")
     print(f"GPU found: {tf.config.list_physical_devices('GPU') or 'none (CPU training)'}")
 
-    # ---- data ----
     train_ds, val_ds, class_names, counts = load_data(args.split_root, args.batch)
     num_classes = len(class_names)
     print(f"\nImages: {counts}")
@@ -188,7 +132,6 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     print(f"Output folder: {out_dir.resolve()}\n")
 
-    # ---- model ----
     model, base = build_model(num_classes, weights)
     model.compile(optimizer=keras.optimizers.Adam(args.lr_head),
                   loss="sparse_categorical_crossentropy", metrics=["accuracy"])
@@ -198,7 +141,6 @@ def main():
         f.write(f"\nStage 1 trainable params: {tr1:,} | frozen: {fr1:,}\n")
     model.summary()
 
-    # ---- stage 1: train the new head ----
     print("\n=== Stage 1: training the classification head (backbone frozen) ===")
     t0 = time.time()
     h1 = model.fit(train_ds, validation_data=val_ds, epochs=args.epochs_head,
@@ -207,14 +149,13 @@ def main():
     stage1_epochs = len(hist["loss"])
     stage1_val = model.evaluate(val_ds, verbose=0)
 
-    # ---- stage 2: fine-tune the top of the backbone ----
     ft_start, tr2, fr2, stage2_epochs = None, None, None, 0
     if not args.no_finetune and args.epochs_ft > 0:
         print(f"\n=== Stage 2: fine-tuning the last {args.unfreeze} backbone layers ===")
         base.trainable = True
         for layer in base.layers[:-args.unfreeze]:
             layer.trainable = False
-        for layer in base.layers:                      # keep BatchNorm frozen
+        for layer in base.layers:                     
             if isinstance(layer, layers.BatchNormalization):
                 layer.trainable = False
         model.compile(optimizer=keras.optimizers.Adam(args.lr_ft),
@@ -229,21 +170,17 @@ def main():
         stage2_epochs = len(h2.history["loss"])
     train_minutes = (time.time() - t0) / 60
 
-    # ---- final validation result (best weights restored by EarlyStopping) ----
     val_loss, val_acc = model.evaluate(val_ds, verbose=0)
     y_true, y_pred = [], []
     for x, y in val_ds:
         y_true.append(y.numpy().astype(int))
         y_pred.append(np.argmax(model.predict(x, verbose=0), 1))
     y_true, y_pred = np.concatenate(y_true), np.concatenate(y_pred)
-    # Fresh/Rotten view of the same 16-class predictions (sanity check only;
-    # official metrics come from Rahimi's test-set evaluation)
     is_rotten = np.array([n.lower().startswith("rotten") for n in class_names])
     t_rot, p_rot = is_rotten[y_true], is_rotten[y_pred]
     fr_acc = float(np.mean(t_rot == p_rot))
     rot_recall = float(np.sum(t_rot & p_rot) / max(np.sum(t_rot), 1))
 
-    # ---- save everything ----
     model_path = out_dir / "fruit_mobilenetv2.keras"
     model.save(model_path)
     with open(out_dir / "class_names.json", "w", encoding="utf-8") as f:
@@ -252,7 +189,6 @@ def main():
         json.dump(hist, f, indent=2)
     plot_curves(hist, ft_start, out_dir)
 
-    # Prove the saved file loads on its own and gives the same answer
     reloaded = keras.models.load_model(model_path)
     xb, _ = next(iter(val_ds))
     same = bool(np.allclose(model.predict(xb, verbose=0), reloaded.predict(xb, verbose=0), atol=1e-5))
