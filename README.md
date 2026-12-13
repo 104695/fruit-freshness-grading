@@ -41,7 +41,8 @@ The author's augmented image dataset is not used. Random augmentation is applied
 - `data_pipeline.py`: loads the dataset splits, builds preprocessing layers and validates image processing.
 - `train_model.py`: trains and fine-tunes MobileNetV2.
 - `Model_evaluation.py`: evaluates the trained model on the held-out test set.
-- `camera_integration.py`: implements camera acquisition, region of interest (ROI) extraction, preprocessing, manual and real-time classification, prediction display and result saving.- `class_names.json`: class names in label-index order.
+- `camera_integration.py`: implements camera acquisition, region of interest (ROI) extraction, preprocessing, manual and real-time classification, prediction display and result saving.
+- `class_names.json`: class names in label-index order.
 - `requirements.txt`: Python dependencies.
 - `DATASET_ACCESS.md`: explains dataset access and preparation.
 - `.gitignore`: excludes datasets, virtual environments, caches, camera testing captures and model files by default.
@@ -57,7 +58,8 @@ Install the required dependencies:
 python -m pip install -r requirements.txt
 ```
 
-Arrange the dataset folders as follows:
+If reproducing dataset preparation, model training or held-out evaluation, arrange the dataset folders as follows. 
+Dataset downloads are not required for camera-based classification or reviewing existing experimental results.
 
 ```text
 data/
@@ -65,7 +67,7 @@ data/
 │   └── Original Image/
 │       ├── FreshApple/
 │       └── ... (remaining 15 classes)
-├── fruit_split_original/
+├── fruit_split_all/
 │   ├── train/
 │   ├── validation/
 │   └── test/
@@ -78,6 +80,14 @@ data/
 The original split is retained for historical comparison. The cleaned split is used for the revised model.
 
 Refer to `DATASET_ACCESS.md` for dataset access and preparation instructions.
+
+### Quick start
+
+The revised model has already been trained and evaluated. Existing experimental results are available in `results/revised/`.
+
+For camera-based classification and practical camera testing, teammates only need to install the required dependencies and run `camera_integration.py`. There is no need to download the image datasets or rerun dataset splitting, preprocessing validation, model training or held-out evaluation.
+
+The remaining instructions are provided for experimental reproducibility.
 
 ## Dataset splitting and preprocessing validation
 
@@ -306,6 +316,20 @@ The revised preprocessing, training and evaluation scripts use separate output d
 Existing output directories must not be overwritten. When repeating an experiment, archive the existing outputs or specify a new output directory where supported.
 
 Original experimental reports are retained in `results/original/`, while revised experimental reports are stored in `results/revised/`.
+
+## Revisiting the original implementation
+
+The current implementation uses `data/fruit_split_cleaned/` by default. The original dataset split is retained in `data/fruit_split_all/` for historical comparison.
+
+The original trained model is available at `models/fruit_mobilenetv2_original.keras`, while its historical experimental results are retained in `results/original/`.
+
+Teammates can review these existing results without rerunning dataset preparation, model training or evaluation.
+
+If further experiments using the original dataset split are required, specify the appropriate dataset, model, class mapping and output paths. Use separate output directories to avoid overwriting the existing experimental results.
+
+Note that running the current implementation using the original dataset split does not necessarily reproduce the exact historical experiment, as the implementation and execution environment may differ.
+
+The `split_dataset.py` script is specifically intended to generate the revised, cleaned dataset split and should not be used to recreate the original random split.
 
 ## Limitations
 

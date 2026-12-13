@@ -2,6 +2,20 @@
 
 The image dataset is not included in this repository.
 
+**Note:** Dataset downloads are only required for reproducing dataset preparation, model training or held-out evaluation. For camera-based classification and practical camera testing, no image dataset is required. Teammates can run `camera_integration.py` directly after installing the required dependencies and ensuring that the trained model and corresponding class mapping are available.
+
+### Dataset requirements by task
+
+| Task | Required dataset |
+| --- | --- |
+| Reviewing existing experimental results | None |
+| Camera-based classification and practical testing | None |
+| Reviewing the original dataset split | Original team split |
+| Reproducing the revised dataset split | Checked original images |
+| Validating revised preprocessing against the source images | Checked original images and revised split |
+| Retraining the revised model | Revised split |
+| Repeating held-out evaluation | Revised test split |
+
 ## 1. Original dataset
 
 Source: [Fresh and Rotten Fruits Dataset, Mendeley Data](https://data.mendeley.com/datasets/bdd69gyhv8/1).
@@ -29,7 +43,7 @@ https://drive.google.com/file/d/1uw3VtZdubiwJ7FGxGV22hfWFoq_8zFO5/view?usp=shari
 Extract the original split to:
 
 ```text
-data/fruit_split_original/
+data/fruit_split_all/
 ```
 
 The folder must directly contain `train`, `validation` and `test`.
@@ -49,9 +63,9 @@ The revised dataset was generated after exact duplicate detection, near-duplicat
 
 **Revised team split download link:**
 
-Pending upload to the team's shared storage.
+https://drive.google.com/file/d/1Kjq0pE5NqFDaUypzfduV04ecB4xbbC3-/view?usp=drive_link
 
-Once available, extract the revised dataset to:
+Extract the revised dataset to:
 
 ```text
 data/fruit_split_cleaned/
